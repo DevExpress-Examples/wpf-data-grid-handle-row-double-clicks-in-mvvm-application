@@ -1,12 +1,10 @@
 ﻿using DevExpress.Mvvm;
 using DevExpress.Mvvm.DataAnnotations;
 using DevExpress.Mvvm.Xpf;
-using DevExpress.Xpf.Core;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
 
 namespace RowDoubleClick_MVVM {
     public class DataItem {
@@ -15,6 +13,7 @@ namespace RowDoubleClick_MVVM {
     }
     public class MainViewModel : ViewModelBase {
         public ObservableCollection<DataItem> Items { get; }
+        IMessageBoxService MessageBoxService { get { return GetService<IMessageBoxService>(); } }
         
         public MainViewModel() {
             Items = new ObservableCollection<DataItem>(GetItems());
@@ -25,7 +24,7 @@ namespace RowDoubleClick_MVVM {
 
         [Command]
         public void RowDoubleClick(RowClickArgs args) {
-            DXMessageBox.Show("Row double click: " + ((DataItem)args.Item).Name);
+            MessageBoxService.ShowMessage("Row double click: " + ((DataItem)args.Item).Name);
         }
     }
 }

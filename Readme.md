@@ -9,14 +9,14 @@
 
 This example demonstrates how to process double-clicks in a View Model if you want to maintain a clean MVVM pattern.
 
-Create a command and bind it to the [RowDoubleClickCommand](https://docs.devexpress.com/WPF/DevExpress.Xpf.Grid.TableView.RowDoubleClickCommand) property.
+Create a command and bind it to the [RowDoubleClickCommand](https://docs.devexpress.com/WPF/DevExpress.Xpf.Grid.TableView.RowDoubleClickCommand) property. The View Model uses [DXMessageBoxService](https://docs.devexpress.com/WPF/17415/mvvm-framework/services/predefined-set/message-box-services/dxmessageboxservice) to display a message box.
 
 <!-- default file list -->
 
 ## Files to Look At
 
 * [MainWindow.xaml](./CS/RowDoubleClick_MVVM/MainWindow.xaml) ([MainWindow.xaml](./VB/RowDoubleClick_MVVM/MainWindow.xaml))
-* [MainViewModel.cs](./CS/RowDoubleClick_MVVM/MainViewModel.cs#L26-L29) ([MainViewModel.vb](./VB/RowDoubleClick_MVVM/MainViewModel.vb#L31-L34))
+* [MainViewModel.cs](./CS/RowDoubleClick_MVVM/MainViewModel.cs#L25-L28) ([MainViewModel.vb](./VB/RowDoubleClick_MVVM/MainViewModel.vb#L31-L34))
 
 <!-- default file list end -->
 
