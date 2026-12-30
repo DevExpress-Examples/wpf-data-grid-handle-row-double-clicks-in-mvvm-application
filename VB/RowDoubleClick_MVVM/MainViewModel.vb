@@ -1,7 +1,6 @@
 Imports DevExpress.Mvvm
 Imports DevExpress.Mvvm.DataAnnotations
 Imports DevExpress.Mvvm.Xpf
-Imports DevExpress.Xpf.Core
 Imports System.Collections.Generic
 Imports System.Collections.ObjectModel
 Imports System.Linq
@@ -20,6 +19,12 @@ Namespace RowDoubleClick_MVVM
 
         Public ReadOnly Property Items As ObservableCollection(Of DataItem)
 
+        Private ReadOnly Property MessageBoxService As IMessageBoxService
+            Get
+                Return GetService(Of IMessageBoxService)()
+            End Get
+        End Property
+
         Public Sub New()
             Items = New ObservableCollection(Of DataItem)(GetItems())
         End Sub
@@ -30,7 +35,7 @@ Namespace RowDoubleClick_MVVM
 
         <Command>
         Public Sub RowDoubleClick(ByVal args As RowClickArgs)
-            Call DXMessageBox.Show("Row double click: " & CType(args.Item, DataItem).Name)
+            MessageBoxService.ShowMessage("Row double click: " & CType(args.Item, DataItem).Name)
         End Sub
     End Class
 End Namespace
